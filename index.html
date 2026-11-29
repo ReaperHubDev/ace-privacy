@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for ACE, a private, owner-only personal assistant using Discord.">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy Policy — ACE</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.65; }
+    body { max-width: 48rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; }
+    h1, h2 { line-height: 1.25; } h1 { margin-bottom: .5rem; } h2 { margin-top: 2rem; }
+    a { color: #0865c1; text-underline-offset: .18em; } a:focus-visible { outline: 3px solid; outline-offset: 4px; }
+    .date { opacity: .8; } li { margin-block: .5rem; } footer { border-top: 1px solid #888; margin-top: 3rem; padding-top: 1rem; }
+    @media (prefers-color-scheme: dark) { a { color: #87bfff; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Legal documents"><a href="index.html" aria-current="page">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <main id="main">
+    <h1>ACE Privacy Policy</h1>
+    <p class="date">Last updated: November 29, 2026</p>
+    <p>ACE is a private personal assistant operated for its specifically authorized owner. It is not a public messaging service or a claimed registered business. This policy describes the ACE Discord integration and its shared local assistant records. Having access to this page does not authorize anyone to use the bot.</p>
+
+    <h2>Information ACE handles</h2>
+    <p>When the owner enables the integration, ACE handles messages from the approved owner in the approved one-to-one Discord conversation, together with message, user and channel identifiers, timestamps, replies and delivery state. ACE uses those identifiers to enforce access restrictions and prevent duplicate processing.</p>
+    <p>ACE does not process general server conversations, group messages or attachments through this integration. Receiving a message from an unapproved sender does not authorize processing or access to saved history. Discord itself handles account and messaging data under its own policies.</p>
+
+    <h2>How information is used and shared</h2>
+    <p>ACE uses this information to answer the owner, maintain a shared conversation with ACE Desktop, show selected notifications, and record permitted local work requests. Relevant earlier conversation, summaries and selected work context may be included when an answer is prepared. Shared history can appear in ACE Desktop as well as in the private Discord conversation.</p>
+    <p>Questions that need an AI answer are sent to the OpenAI API under the owner's authorized configuration and limits. ACE requests <code>store:false</code> for its conversational Responses API calls. That setting is not a promise of zero provider retention: OpenAI may retain information for abuse monitoring, security or other purposes described in its applicable policies. OpenAI states that API data is not used for training by default unless the customer opts in. ACE does not itself train models on Discord messages.</p>
+    <p>Discord transports the messages. OpenAI processes authorized AI requests. If an owner separately authorizes an engineering task, the relevant task context may also be processed through the existing OpenAI engineering service. A Discord message alone does not grant new engineering, publication, purchasing or credential authority. ACE does not sell this information, use it for advertising, or publish private messages in this policy repository.</p>
+    <p>Provider terms and controls apply separately: <a href="https://discord.com/privacy" rel="noreferrer">Discord Privacy Policy</a>, <a href="https://openai.com/policies/privacy-policy/" rel="noreferrer">OpenAI Privacy Policy</a>, and <a href="https://developers.openai.com/api/docs/guides/your-data" rel="noreferrer">OpenAI API data controls</a>.</p>
+
+    <h2>Local storage and protection</h2>
+    <p>On the owner's Windows computer, ACE uses per-user Windows Data Protection API (DPAPI) encryption for content-bearing fields in shared conversation history, Discord-derived task and memory content, and Discord transport data. Provider identifiers retained as content are protected; duplicate-detection indexes use keyed opaque identifiers. New managed private reviews, retained source candidates and protected exports that carry this data also use application-level encryption, and registered backups retain the protected content.</p>
+    <p>The dedicated Discord bot token, when provisioned, uses Windows Credential Manager. Tokens are not intended to be placed in public files, repository history or chat messages.</p>
+    <p>This is selected-data protection, not whole-disk encryption. Operational metadata, status, usage and some audit information remain necessary for the application. Discord messages are not claimed to be end-to-end encrypted. Local protection does not prevent access by malicious software running as the owner or an administrator. Recovery is established for the same Windows user profile; recovery after loss of that profile or computer has not been qualified and is not guaranteed.</p>
+
+    <h2>Retention</h2>
+    <p>Local conversation content and linked work records are retained for the assistant's continuity until the owner removes them or completes a deletion request. Disconnecting Discord stops its connection; it does not, by itself, delete saved information.</p>
+    <p>After confirmed local removal of transport content and provider identifiers, selected redacted transport records can remain through the existing one-hour security and duplicate-prevention window. That hour is measured from each local transport record's creation, not from the deletion request. A selected record becomes eligible only when it is more than one hour old; an older record can therefore expire immediately after the earlier removal steps finish. Ordinary, unredacted message content does not automatically expire after one hour.</p>
+    <p>Expiry belongs to an already confirmed local request. ACE must be running, Discord must be explicitly disconnected, and relevant work must be idle. The earlier selected removal steps must have finished. If ACE is closed, Discord has reconnected, records have changed, or the request needs review, processing can wait or remain on hold. It is not an independent hourly service or a promise that all metadata disappears on a fixed schedule.</p>
+    <p>Encrypted deletion receipts, selection hashes, opaque security identifiers and local record references can remain to recognize completed work, recover interruptions, prevent replay and identify later recreated copies. Accounting, settlement and unrelated owner audit records are preserved. The current implementation does not automatically expire all of these compliance and audit records. Their retention is separate from removal of selected message content.</p>
+
+    <h2>Access, correction and deletion requests</h2>
+    <p>The local request routes are under <strong>ACE Desktop → Settings → Communications → Private Discord → Privacy and data requests</strong>. Choose <strong>Request access or correction</strong> to record an access or correction request, or the separate <strong>Request deletion of Discord-derived data</strong> control to record a deletion request. Recording either request does not itself change or erase saved information. Saved conversations can be inspected separately under <strong>Conversations</strong>.</p>
+    <p>The installed <strong>Request access or correction</strong> action lets the owner choose access or correction and enter a short description of up to 1,000 characters. A recorded request appears as awaiting owner review and remains available after ACE is closed and reopened.</p>
+    <p>Submitting an access or correction request stores its description with per-user DPAPI protection in the existing local communications database and records an audit reference without the description. Recent requests appear in that privacy section as awaiting owner review and survive application restart. Older requests are retained even when they are outside the recent-request list. Registered backups can contain the protected records. These review requests have no automatic expiry in the current implementation. Do not include passwords, tokens or other unnecessary sensitive information.</p>
+    <p>Submission records a request only. It does not automatically provide an export, correct a record, invoke AI, approve work, or overwrite or delete any underlying data. Reviewing and fulfilling an access or correction request remains a separate local owner action subject to existing authority and approval requirements. It does not start or confirm the deletion workflow.</p>
+    <p>In the same privacy section, <strong>Review local Discord data removal</strong> opens the selected local removal workflow when its prerequisites are satisfied. Discord must be explicitly disconnected, relevant work must be idle, and the preview must be confirmed locally before removal proceeds. An inactive status alone does not prove those conditions are satisfied; a request can remain on hold rather than bypassing them.</p>
+    <p>The installed adapter implements the plain-text phrases <code>privacy</code>, <code>help</code> and <code>delete my discord data</code>. These are not registered slash commands. Their local handling has passed offline checks, but delivery and replies through a live Discord connection have not yet been verified. They must not be relied on as an operational remote request route until that acceptance is completed. When available, the first two phrases return a local privacy explanation; the deletion phrase additionally records a request. None of the three automatically deletes data or invokes an AI answer.</p>
+    <p>The present contact arrangement is private and owner-only, using local Desktop request routes rather than a public support inbox. The separate local access/correction and deletion-request controls are installed. This does not make the unverified Discord message routes operational. No separate public email or web contact form is offered. These controls do not provide automatic access, correction or general public support. If Desktop access is unavailable, local request processing may need to wait until that access is restored; the unverified or offline bot is not a guaranteed fallback. This description does not establish that the arrangement would be sufficient for a public or multi-user service.</p>
+    <p>The confirmed removal scope includes linked conversation content and derived summaries, proven Discord-owned task and memory content, relevant closed private engineering files, provenance-bound exports and registered backup copies. It preserves unrelated owner work and existing security, approval and usage records.</p>
+    <p>Unproven or changed copies are reported for review rather than guessed at or overwritten. Interrupted removal can resume from local receipts without replaying AI work. Completion means completion of the confirmed local selection, not deletion everywhere. It does not establish secure physical erasure, removal from arbitrary owner-made or synchronized copies, or deletion from Discord's or OpenAI's systems. Provider-held information must be managed using the applicable provider's controls and request processes.</p>
+
+    <h2>Background operation and owner controls</h2>
+    <p>If authorized, private messages may continue after the ACE window closes while its local runtime remains running and the computer is awake and online. Closing the window is different from explicitly quitting the runtime. Local controls can disconnect the integration or revoke its authorization. Discord messaging does not activate the microphone, authorize purchases or approve protected tasks.</p>
+
+    <h2>This policy website</h2>
+    <p>These static policy pages contain no application login, message form, analytics script or advertising tracker. They do not receive ACE conversation data. GitHub Pages, the hosting provider, may log visitor IP addresses for security purposes under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub Privacy Statement</a>.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>The operator will update this page and its date when the described handling changes. A policy update does not itself activate an integration, grant new access, authorize spending or replace any owner approval required by ACE.</p>
+  </main>
+  <footer><a href="terms.html">Read the ACE Terms of Service</a></footer>
+</body>
+</html>
